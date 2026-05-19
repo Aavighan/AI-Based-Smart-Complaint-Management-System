@@ -88,8 +88,7 @@ A Full Stack MERN application built for smart city and institutional complaint t
 4. Build Command: \`npm run build\`
 5. Publish Directory: \`dist\`
 
-## 📸 Screenshots
-*(Add screenshots of your Dashboard, Login Page, and Complaint Detail view here)*
+
 
 ## 👨‍💻 Author
-B.Tech AI Driven Full Stack Development Project.
+Aavighan Sharma
