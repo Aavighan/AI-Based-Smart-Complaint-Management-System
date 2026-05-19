@@ -1,0 +1,31 @@
+services:
+  # Backend Node.js Service
+  - type: web
+    name: ai-complaint-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+
+  # Frontend React Service
+  - type: web
+    name: ai-complaint-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: ai-complaint-backend
+          envVarKey: RENDER_EXTERNAL_URL

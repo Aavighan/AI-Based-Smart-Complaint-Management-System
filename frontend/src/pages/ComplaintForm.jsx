@@ -33,7 +33,7 @@ const ComplaintForm = () => {
 
     try {
       // 1. First, call AI to analyze complaint
-      const aiResponse = await axios.post('http://localhost:5000/api/ai/analyze', {
+      const aiResponse = await axios.post('/api/ai/analyze', {
         title: formData.title,
         description: formData.description,
         category: formData.category
@@ -50,7 +50,7 @@ const ComplaintForm = () => {
         autoResponse: aiData.autoResponse
       };
 
-      const res = await axios.post('http://localhost:5000/api/complaints', finalData);
+      const res = await axios.post('/api/complaints', finalData);
       
       // Redirect to newly created complaint
       navigate(`/complaints/${res.data._id}`);

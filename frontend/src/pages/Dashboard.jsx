@@ -10,7 +10,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/complaints');
+        const res = await axios.get('/api/complaints');
         const complaints = res.data;
         
         setStats({

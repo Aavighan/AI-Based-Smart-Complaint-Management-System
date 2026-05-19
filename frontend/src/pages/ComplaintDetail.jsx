@@ -16,7 +16,7 @@ const ComplaintDetail = () => {
 
   const fetchComplaint = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/complaints/${id}`);
+      const res = await axios.get(`/api/complaints/${id}`);
       setComplaint(res.data);
     } catch (error) {
       console.error('Error fetching complaint:', error);
@@ -28,7 +28,7 @@ const ComplaintDetail = () => {
   const updateStatus = async (status) => {
     try {
       setUpdating(true);
-      await axios.put(`http://localhost:5000/api/complaints/${id}`, { status });
+      await axios.put(`/api/complaints/${id}`, { status });
       fetchComplaint();
     } catch (error) {
       console.error('Error updating status:', error);
@@ -40,7 +40,7 @@ const ComplaintDetail = () => {
   const deleteComplaint = async () => {
     if (window.confirm('Are you sure you want to delete this complaint?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/complaints/${id}`);
+        await axios.delete(`/api/complaints/${id}`);
         navigate('/complaints');
       } catch (error) {
         console.error('Error deleting complaint:', error);

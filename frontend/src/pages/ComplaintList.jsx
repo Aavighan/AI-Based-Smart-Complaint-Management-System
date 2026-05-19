@@ -18,7 +18,7 @@ const ComplaintList = () => {
   const fetchComplaints = async () => {
     try {
       setLoading(true);
-      let url = `http://localhost:5000/api/complaints`;
+      let url = `/api/complaints`;
       
       const params = new URLSearchParams();
       if (categoryFilter !== 'All') params.append('category', categoryFilter);
