@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "AI-Based Smart Complaint Management System",
+    "description": "API endpoints for the AI Complaint System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/auth/signup", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "signup"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Create Complaint (No AI)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer YOUR_JWT_TOKEN_HERE" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"title\": \"Water leak on Main St\",\n  \"description\": \"There is a huge water leak flooding the street.\",\n  \"category\": \"Water\",\n  \"location\": \"Main St, Downtown\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/complaints", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "complaints"] }
+          }
+        },
+        {
+          "name": "Get All Complaints",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer YOUR_JWT_TOKEN_HERE" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/complaints", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "complaints"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Services",
+      "item": [
+        {
+          "name": "Analyze Complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer YOUR_JWT_TOKEN_HERE" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Power outage in Sector 4\",\n  \"description\": \"The entire sector has been without power for 3 hours now.\",\n  \"category\": \"Electricity\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/api/ai/analyze", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "ai", "analyze"] }
+          }
+        }
+      ]
+    }
+  ]
+}
